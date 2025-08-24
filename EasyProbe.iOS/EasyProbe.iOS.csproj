@@ -185,6 +185,10 @@
       <Project>{48CEE9D3-0E1D-4179-85B9-059778FB57CF}</Project>
       <Name>EasyProbe</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Plugin.BluetoothLE.iOS\Plugin.BluetoothLE.iOS.csproj">
+      <Project>{f8e3352e-dc74-4673-a7d4-6a8eeb8c758b}</Project>
+      <Name>Plugin.BluetoothLE.iOS</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <BundleResource Include="Resources\logo.png" />

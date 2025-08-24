@@ -15,7 +15,7 @@ namespace EasyProbe.Service.Bluetooth
 {
     public partial class BluetoothService : IBluetoothService
     {
-        private string Filter = "PROBE";
+        private string Filter = ""; //"PROBE";
         IDisposable adapter = null;
         private bool IsScanning = false;
 
@@ -30,8 +30,9 @@ namespace EasyProbe.Service.Bluetooth
 
         public void StartScanner()
         {
- 
-                try
+            System.Diagnostics.Debug.WriteLine("StartScanner fired");
+
+            try
                 {
                     if (Xamarin.Forms.Device.RuntimePlatform == Xamarin.Forms.Device.Android)
                     {
@@ -69,7 +70,7 @@ namespace EasyProbe.Service.Bluetooth
                         }
                     }
                 }
-                catch (Exception e)
+                catch (Exception)
                 {
                     
                 }
@@ -78,6 +79,7 @@ namespace EasyProbe.Service.Bluetooth
 
         public void StopScanner()
         {
+            System.Diagnostics.Debug.WriteLine("StopScanner fired");
             adapter.Dispose();
             IsScanning = false;
         }

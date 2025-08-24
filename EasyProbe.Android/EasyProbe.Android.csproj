@@ -17,7 +17,7 @@
     <MonoAndroidResourcePrefix>Resources</MonoAndroidResourcePrefix>
     <MonoAndroidAssetsPrefix>Assets</MonoAndroidAssetsPrefix>
     <AndroidUseLatestPlatformSdk>false</AndroidUseLatestPlatformSdk>
-    <TargetFrameworkVersion>v11.0</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v13.0</TargetFrameworkVersion>
     <AndroidEnableSGenConcurrent>true</AndroidEnableSGenConcurrent>
     <AndroidUseAapt2>true</AndroidUseAapt2>
     <AndroidHttpClientHandlerType>Xamarin.Android.Net.AndroidClientHandler</AndroidHttpClientHandlerType>
@@ -33,6 +33,10 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <AndroidLinkMode>None</AndroidLinkMode>
+    <AotAssemblies>false</AotAssemblies>
+    <EnableLLVM>false</EnableLLVM>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+    <BundleAssemblies>false</BundleAssemblies>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -94,6 +98,10 @@
     <ProjectReference Include="..\EasyProbe\EasyProbe.csproj">
       <Project>{48CEE9D3-0E1D-4179-85B9-059778FB57CF}</Project>
       <Name>EasyProbe</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Plugin.BluetoothLE.Android\Plugin.BluetoothLE.Android.csproj">
+      <Project>{d0d34e01-1884-4d41-b3cf-e2bc3e6d17dd}</Project>
+      <Name>Plugin.BluetoothLE.Android</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

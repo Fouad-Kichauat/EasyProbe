@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
@@ -25,5 +25,6 @@
   <ItemGroup>
     <ProjectReference Include="..\Plugin.BluetoothLE.Android\Plugin.BluetoothLE.Android.csproj" />
     <ProjectReference Include="..\Plugin.BluetoothLE.iOS\Plugin.BluetoothLE.iOS.csproj" />
+    <ProjectReference Include="..\Plugin.BluetoothLE\Plugin.BluetoothLE.csproj" />
   </ItemGroup>
 </Project>

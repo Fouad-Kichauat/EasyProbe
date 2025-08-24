@@ -49,7 +49,7 @@ namespace EasyProbe.ViewModel
 
         async Task OnOpenBasicWebsite()
         {
-            await Browser.OpenAsync(new Uri("https://elainnovation.com/produit/blue-puck-t-probe/"), BrowserLaunchMode.SystemPreferred);
+            await Browser.OpenAsync(new Uri("https://h-water.be"), BrowserLaunchMode.SystemPreferred);
         }
 
         Task OpenListTags() => NavigationService.NavigateToPopupAsync<ListTagsViewModel>(true);

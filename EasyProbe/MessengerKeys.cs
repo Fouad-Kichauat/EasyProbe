@@ -8,5 +8,6 @@ namespace EasyProbe
     {
         public const string UPDATE_TAG = "UPDATE_TAG";
         public const string UPDATE_FILTER = "UPDATE_FILTER";
+        public const string BT_READY = "BT_READY";
     }
 }

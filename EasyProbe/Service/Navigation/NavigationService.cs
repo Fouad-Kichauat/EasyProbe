@@ -108,7 +108,7 @@ namespace EasyProbe.Service.Navigation
 
                 return page;
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 return null;
             }
