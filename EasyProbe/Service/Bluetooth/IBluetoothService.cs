@@ -1,8 +1,4 @@
 ﻿using EasyProbe.Models.Bluetooth;
-using Plugin.BluetoothLE;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace EasyProbe.Service.Bluetooth
 {

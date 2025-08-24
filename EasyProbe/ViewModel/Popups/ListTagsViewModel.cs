@@ -18,35 +18,54 @@ namespace EasyProbe.ViewModel.Popups
         ObservableCollection<TagBluetooth> items = new ObservableCollection<TagBluetooth>();
         TagBluetooth currentItem = null;
 
-        readonly BleScannerService _bluetooth = new BleScannerService();
+        private readonly IBluetoothService _bluetooth;
         public ICommand ScanCommand { get; }
 
 
-        public ListTagsViewModel()
+        public ListTagsViewModel(IBluetoothService bluetoothService)
         {
+            _bluetooth = bluetoothService ?? throw new ArgumentNullException(nameof(bluetoothService));
             Items.Clear();
 
             MessagingCenter.Send<App, string>((App)Application.Current, MessengerKeys.UPDATE_FILTER, "");
             MessagingCenter.Subscribe<App, TagBluetooth>((App)Application.Current, MessengerKeys.UPDATE_TAG, OnUpdate);
-            
-            // NEW: start scan manually (button)
             ScanCommand = new Xamarin.Forms.Command(StartScanSafe);
-            MessagingCenter.Subscribe<object, bool>(this, MessengerKeys.BT_READY, (sender, ready) =>
-            {
-                if (ready) StartScanSafe();   // your method that calls BluetoothService.StartScan()
-            });
+            // NEW: start scan manually (button)
+            //ScanCommand = new Xamarin.Forms.Command(StartScanSafe);
+            //MessagingCenter.Subscribe<object, bool>(this, MessengerKeys.BT_READY, (sender, ready) =>
+            //{
+            //if (ready) StartScanSafe();   // your method that calls BluetoothService.StartScan()
+            //});
         }
         void StartScanSafe()
         {
-            try { _bluetooth.StartScan(); }
-            catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"Scan start failed: {ex}"); }
+            try { _bluetooth.StopScanner(); } catch { /* ignore */ }
+            try { _bluetooth.StartScanner(); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine(ex); }
         }
 
         void OnUpdate(App sender, TagBluetooth tagNew)
         {
-            bool exist = Items.Any(tag => tag.TagName == tagNew.TagName);
-            if (!exist)
-                Items.Add(tagNew);
+            //    bool exist = Items.Any(tag => tag.TagName == tagNew.TagName);
+            //    if (!exist)
+            //        Items.Add(tagNew);
+            if (tagNew == null || string.IsNullOrWhiteSpace(tagNew.TagName))
+                return;
+
+            Device.BeginInvokeOnMainThread(() =>
+            {
+                var existing = Items.FirstOrDefault(t => t.TagName == tagNew.TagName);
+                if (existing == null)
+                {
+                    Items.Add(tagNew);
+                }
+                else
+                {
+                    // Update existing bindable properties to refresh UI
+                    existing.Temperature = tagNew.Temperature;
+                    existing.Farenheit   = tagNew.Farenheit;
+                    existing.Rssi        = tagNew.Rssi;
+                }
+            });
         }
 
         public ObservableCollection<TagBluetooth> Items
@@ -65,6 +84,16 @@ namespace EasyProbe.ViewModel.Popups
                     SetProperty(ref currentItem, value);
                 }
             }
+        }
+
+        public void Dispose()
+        {
+            try
+            {
+                MessagingCenter.Unsubscribe<App, TagBluetooth>(this, MessengerKeys.UPDATE_TAG);
+                _bluetooth?.StopScanner();
+            }
+            catch { /* ignore */ }
         }
     }
 }
